@@ -1,12 +1,16 @@
 <!doctype html>
 <html lang="fi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#102235"><title>Jussivirkkala Labs</title><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><style>
 :root{color-scheme:light dark;font-family:system-ui,sans-serif;background:#102235;color:#edf5fc}body{max-width:800px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}h1{margin-bottom:4px}small,footer{color:#bacddd}a{color:#a7d6ff}ul{padding:0;list-style:none}li{padding:16px;border:1px solid #426078;border-radius:10px;margin:10px 0;background:#182f44}li a{font-weight:600}li p{margin:6px 0 0;color:#bacddd}button{font:inherit;padding:10px 14px;border:1px solid #7894aa;border-radius:8px;background:#24415b;color:white}footer{margin-top:30px;font-size:.85rem}
-</style></head><body><header><div><h1>Jussivirkkala Labs</h1><small>ChatGPT · GPT-6.2 · 2026-12-06 · v1</small></div><button id="install" hidden>Asenna sovellus</button></header><p><a href="https://github.com/jussivirkkala-labs">GitHub-organisaatio</a></p><h2>Julkiset repositoriot</h2><ul><li><a href="https://github.com/jussivirkkala-labs/bluetooth">bluetooth</a></li>
-<li><a href="https://github.com/jussivirkkala-labs/bluetooth-test">bluetooth-test</a></li>
-<li><a href="https://github.com/jussivirkkala-labs/traffic-monitor">traffic-monitor</a></li>
-<li><a href="https://github.com/jussivirkkala-labs/test">test</a></li>
+</style></head><body><header><div><h1>Jussivirkkala Labs</h1><small>ChatGPT · GPT-6.2 · 2026-12-06 · v2</small></div><button id="install" hidden>Asenna sovellus</button></header><p><a href="https://github.com/jussivirkkala-labs">GitHub-organisaatio</a></p><h2>Julkiset repositoriot</h2><ul>
+<!-- REPOS START -->
 <li><a href="https://github.com/jussivirkkala-labs/.github">.github</a></li>
-<li><a href="https://github.com/jussivirkkala-labs/github.io">github.io</a></li></ul><p><a href="https://github.com/jussivirkkala-labs?tab=repositories">Kaikki repositoriot GitHubissa</a></p><footer>Linkkilista toimii offline-tilassa ensimmäisen onnistuneen latauksen jälkeen. GitHub-linkkien avaaminen edellyttää verkkoyhteyttä.</footer><script>
+<li><a href="https://github.com/jussivirkkala-labs/bluetooth">bluetooth</a></li>
+<li><a href="https://github.com/jussivirkkala-labs/bluetooth-test">bluetooth-test</a></li>
+<li><a href="https://github.com/jussivirkkala-labs/jussivirkkala-labs.github.io">jussivirkkala-labs.github.io</a></li>
+<li><a href="https://github.com/jussivirkkala-labs/test">test</a></li>
+<li><a href="https://github.com/jussivirkkala-labs/traffic-monitor">traffic-monitor</a></li>
+<!-- REPOS END -->
+</ul><p><a href="https://github.com/jussivirkkala-labs?tab=repositories">Kaikki repositoriot GitHubissa</a></p><footer>Repositoriolista päivitetään automaattisesti GitHub Actionsilla. Linkkilista toimii offline-tilassa ensimmäisen onnistuneen latauksen jälkeen. GitHub-linkkien avaaminen edellyttää verkkoyhteyttä.</footer><script>
 let promptEvent;const install=document.getElementById("install");
 window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();promptEvent=e;install.hidden=false});
 install.addEventListener("click",async()=>{if(promptEvent){const p=promptEvent;promptEvent=null;install.hidden=true;await p.prompt()}});

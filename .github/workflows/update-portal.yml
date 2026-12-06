@@ -1,0 +1,47 @@
+name: Update repository portal
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/update-portal.yml'
+      - 'scripts/update_repos.py'
+  repository_dispatch:
+    types: [repositories-changed]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: portal-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh public repository links
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_repos.py
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare site
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js icon.svg _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy portal
+        id: deployment
+        uses: actions/deploy-pages@v4

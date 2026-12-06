@@ -2,12 +2,16 @@ name: Update repository portal
 on:
   workflow_dispatch:
   schedule:
-    - cron: '7,22,37,52 * * * *'
+    - cron: '7 * * * *'
   push:
     branches: [main]
     paths:
       - '.github/workflows/update-portal.yml'
       - 'scripts/update_repos.py'
+      - 'index.html'
+      - 'manifest.webmanifest'
+      - 'sw.js'
+      - 'icon.svg'
   repository_dispatch:
     types: [repositories-changed]
 permissions:

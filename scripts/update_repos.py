@@ -1,4 +1,6 @@
 import html
+from datetime import datetime
+from zoneinfo import ZoneInfo
 import json
 import os
 import pathlib
@@ -39,6 +41,11 @@ updated, count = re.subn(r"<!-- REPOS START -->.*?<!-- REPOS END -->",
     source, flags=re.S)
 if count != 1:
     raise RuntimeError("Repository list markers missing or duplicated")
+stamp = datetime.now(ZoneInfo("Europe/Helsinki")).strftime("%d.%m.%Y %H:%M %Z")
+updated, timestamp_count = re.subn(r'(<span id="last-update">).*?(</span>)',
+    lambda m: m.group(1) + "Viimeksi päivitetty: " + stamp + m.group(2), updated, flags=re.S)
+if timestamp_count != 1:
+    raise RuntimeError("Last-update marker missing or duplicated")
 if source != updated:
     path.write_text(updated, encoding="utf-8")
 print(f"{len(lines)} public repositories")

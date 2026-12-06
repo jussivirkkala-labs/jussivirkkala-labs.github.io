@@ -26,7 +26,7 @@ while True:
         break
     page += 1
 lines = []
-for r in sorted(repos, key=lambda r: (r["name"].casefold() != "test", r["name"].casefold())):
+for r in sorted(repos, key=lambda r: (0 if r["name"].casefold() == f"{owner}.github.io" else 1 if r["name"].casefold() == "test" else 2, r["name"].casefold())):
     name = html.escape(r["name"])
     from urllib.parse import quote
     root = f"https://{owner}.github.io/"

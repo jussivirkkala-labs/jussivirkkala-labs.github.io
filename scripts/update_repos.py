@@ -24,10 +24,14 @@ while True:
         break
     page += 1
 lines = []
-for r in sorted(repos, key=lambda r: r["name"].casefold()):
+for r in sorted(repos, key=lambda r: (r["name"].casefold() != "test", r["name"].casefold())):
     name = html.escape(r["name"])
-    url = html.escape(r["html_url"], quote=True)
-    lines.append(f'<li><a href="{url}">{name}</a></li>')
+    from urllib.parse import quote
+    root = f"https://{owner}.github.io/"
+    pages = root if r["name"].casefold() == f"{owner}.github.io" else root + quote(r["name"], safe="") + "/"
+    url = html.escape(pages, quote=True)
+    source_url = html.escape(r["html_url"], quote=True)
+    lines.append(f'<li><a href="{url}">{name}</a> <p><a href="{source_url}">Lähdekoodi</a></p></li>')
 path = pathlib.Path("index.html")
 source = path.read_text(encoding="utf-8")
 updated, count = re.subn(r"<!-- REPOS START -->.*?<!-- REPOS END -->",
